@@ -1,0 +1,32 @@
+<section class="login-page">
+  <div class="login-card">
+    <header>
+      <h1>Iniciar sesion</h1>
+      <p>Accede al punto de venta.</p>
+    </header>
+
+    <form (ngSubmit)="onSubmit()" autocomplete="off">
+      <label>
+        Usuario
+        <input
+          name="username"
+          [(ngModel)]="username"
+          placeholder="usuario"
+        />
+      </label>
+
+      <label>
+        Contrasena
+        <input
+          name="password"
+          [(ngModel)]="password"
+          type="password"
+          placeholder="********"
+        />
+      </label>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+</section>

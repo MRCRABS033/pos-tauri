@@ -1,0 +1,71 @@
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: #f8f6f2;
+  color: #14110f;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e2ddd6;
+  background: #fff9f0;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.nav a {
+  color: #3b2f2f;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav a.active {
+  border-bottom: 2px solid #c06a2b;
+  padding-bottom: 4px;
+}
+
+.shortcut {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f4e6d7;
+  color: #8b4a1d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.logout {
+  padding: 6px 12px;
+  border: 1px solid #c06a2b;
+  border-radius: 999px;
+  background: transparent;
+  color: #c06a2b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logout:hover {
+  background: #f4e6d7;
+}
+
+.app-main {
+  padding: 24px;
+}
