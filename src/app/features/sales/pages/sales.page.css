@@ -1,4 +1,108 @@
 .sales-page {
   display: grid;
+  gap: 16px;
+  grid-template-rows: auto auto 1fr auto;
+  height: 100%;
+  min-height: 0;
+}
+
+.search-bar {
+  display: grid;
   gap: 8px;
+}
+
+.search-label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  color: #3b2f2f;
+}
+
+.search-field {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.search-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d6ccc1;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.search-field input:focus {
+  outline: 2px solid #c06a2b;
+  outline-offset: 2px;
+}
+
+.search-field input.invalid {
+  border-color: #b03d2f;
+  outline: 2px solid #b03d2f;
+  outline-offset: 2px;
+}
+
+.search-field input.shake {
+  animation: shake 260ms ease-in-out;
+}
+
+.field-error {
+  margin: 0;
+  color: #b03d2f;
+  font-weight: 600;
+}
+
+.search-field button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #c06a2b;
+  color: #fffdf8;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.search-field button:hover {
+  background: #a75822;
+}
+
+.ticket-container {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sales-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid #e2ddd6;
+  background: #fff9f0;
+}
+
+.sales-total .amount {
+  font-weight: 700;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }

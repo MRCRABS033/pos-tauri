@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import { Component, HostBinding, Input } from "@angular/core";
 
 @Component({
   selector: '[app-item-ticket]',
@@ -12,4 +12,10 @@ export class ItemTicketComponent {
   @Input() item_price: number = 0
   @Input() item_quantity: number = 1
   @Input() item_sku: string = ""
+  @Input() quantity: number = 1
+  @Input() active = false;
+
+  @HostBinding("class.active") get isActive(): boolean {
+    return this.active;
+  }
 }

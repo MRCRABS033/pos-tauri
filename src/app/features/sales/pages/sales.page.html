@@ -1,4 +1,36 @@
 <section class="sales-page">
   <h1>Ventas</h1>
-    <app-ticket></app-ticket>
+  <div class="search-bar">
+    <label class="search-label">
+      Codigo de barras
+      <div class="search-field">
+        <input
+          placeholder="Buscar por codigo..."
+          [ngModel]="barcode()"
+          (ngModelChange)="barcode.set($event)"
+          (keydown.enter)="onSearch()"
+          (blur)="showValidation.set(true)"
+          [class.invalid]="showValidation() && !barcode().trim()"
+          [class.shake]="shakeInput()"
+          (animationend)="onShakeEnd()"
+          autofocus
+        />
+        <button type="button" (click)="onSearch()">Buscar</button>
+      </div>
+    </label>
+    <p class="field-error" *ngIf="showValidation() && !barcode().trim()">
+      Ingresa un codigo para buscar.
+    </p>
+  </div>
+  <div class="ticket-container">
+    <app-ticket
+      [items]="productList()"
+      (quantityChange)="onQuantityChange($event)"
+    ></app-ticket>
+  </div>
+
+    <footer class="sales-total">
+        <div>Total</div>
+        <div class="amount">{{ total() | currency:'MXN' }}</div>
+    </footer>
 </section>

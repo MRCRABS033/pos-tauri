@@ -7,12 +7,15 @@
         <th>Cantidad</th>
         <th>Precio total</th>
     </tr>
-    <tr app-item-ticket
-                [item_name]="lista_items[0].item_name"
-                [item_price]="lista_items[0].item_price"
-                [item_sku]="lista_items[0].item_sku"
-                [item_quantity]="lista_items[0].item_quantity"
+        @for (item of items; track item.item.sku){
+            <tr app-item-ticket
+                [active]="selectedIndex === $index"
+                [item_name]="item.item.name"
+                [item_price]="item.item.priceSell"
+                [item_sku]="item.item.sku"
+                [item_quantity]="item.quantity"
 
-        > </tr>
+            > </tr>
+        }
     </tbody>
 </table>

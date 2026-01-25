@@ -1,47 +1,63 @@
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { FormsModule } from "@angular/forms";
+import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { Router } from "@angular/router";
-import {getCurrentWindow} from "@tauri-apps/api/window";
-import { AuthService } from "../data-access/auth.service";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import { firstValueFrom } from "rxjs";
+import { AuthService } from "../../../core/services/auth.service";
+import { loginFormValidators } from "../validators/forms/login-form.validator";
 
 @Component({
   selector: "app-login-page",
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: "./login.page.html",
   styleUrl: "./login.page.css",
 })
 export class LoginPageComponent implements OnInit {
-  username = "";
-  password = "";
+  form!: FormGroup;
   errorMessage = "";
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(
+    private auth: AuthService,
+    private router: Router,
+    private fb: FormBuilder
+  ) {}
 
   ngOnInit(): void {
+    this.form = this.fb.group({
+      email: ["", loginFormValidators.email],
+      password: ["", loginFormValidators.password],
+    });
+
     if (this.auth.isAuthenticated()) {
       void this.router.navigate(["/ventas"]);
     }
   }
 
   async onSubmit(): Promise<void> {
-    if (!this.username || !this.password) {
+    if (this.form.invalid) {
       this.errorMessage = "Completa usuario y contrasena.";
       return;
     }
 
-    const ok = this.auth.login(this.username, this.password);
-    if (!ok) {
+    try {
+      await firstValueFrom(
+        this.auth.login({
+          email: this.form.value.email,
+          password: this.form.value.password,
+        })
+      );
+    } catch {
       this.errorMessage = "Credenciales invalidas.";
       return;
     }
 
     this.errorMessage = "";
-    try{
+    try {
       await getCurrentWindow().setFullscreen(true);
-    }catch(error){
-      console.log(error);
+    } catch {
+      // Ignore fullscreen errors in dev.
     }
     void this.router.navigate(["/ventas"]);
   }

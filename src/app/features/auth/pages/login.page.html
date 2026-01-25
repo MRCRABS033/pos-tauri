@@ -5,21 +5,17 @@
       <p>Accede al punto de venta.</p>
     </header>
 
-    <form (ngSubmit)="onSubmit()" autocomplete="off">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" autocomplete="off">
       <label>
         Usuario
-        <input
-          name="username"
-          [(ngModel)]="username"
-          placeholder="usuario"
-        />
+        <input name="email" formControlName="email" placeholder="correo" />
       </label>
 
       <label>
         Contrasena
         <input
           name="password"
-          [(ngModel)]="password"
+          formControlName="password"
           type="password"
           placeholder="********"
         />

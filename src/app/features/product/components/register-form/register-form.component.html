@@ -1,0 +1,54 @@
+<div class="form-container">
+  <h2>Registrar producto</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>
+      Nombre del producto
+      <input name="name" formControlName="name" />
+    </label>
+
+    <label>
+      Código
+      <input name="sku" formControlName="sku" />
+    </label>
+
+    <label>
+      Precio costo
+      <input name="priceCost" formControlName="priceCost" type="number" />
+    </label>
+
+    <label>
+      Precio venta
+      <input name="priceSell" formControlName="priceSell" type="number" />
+    </label>
+
+    <label>
+      Cantidad
+      <input name="stock" formControlName="stock" type="number" />
+    </label>
+
+    <label>
+      Categoría (opcional)
+      <select name="categoryId" formControlName="categoryId">
+        <option value="">Sin categoría</option>
+        <option *ngFor="let category of categories" [value]="category.id">
+          {{ category.name }}
+        </option>
+      </select>
+    </label>
+
+    <label class="toggle">
+      <input type="checkbox" formControlName="isActive" />
+      Activo
+    </label>
+
+    <label class="toggle">
+      <input type="checkbox" formControlName="isAvailable" />
+      Disponible
+    </label>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+    <button type="submit">Guardar</button>
+  </form>
+</div>
