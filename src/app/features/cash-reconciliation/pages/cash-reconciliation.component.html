@@ -1,0 +1,20 @@
+<section class="cash-layout">
+  <aside class="left-menu">
+    <mat-nav-list>
+      @for (link of fragments; track link.path) {
+        <a
+          mat-list-item
+          [routerLink]="['/corte', link.path]"
+          routerLinkActive="menu-link-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </mat-nav-list>
+  </aside>
+
+  <main class="right-view">
+    <router-outlet />
+  </main>
+</section>

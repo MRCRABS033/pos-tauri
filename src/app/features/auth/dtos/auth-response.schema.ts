@@ -5,6 +5,8 @@ export const AuthResponseSchema = z.object({
   email: z.string().email().nullable().optional(),
   name: z.string(),
   lastName: z.string(),
+  role: z.string().nullable().optional(),
+  isOwner: z.union([z.boolean(), z.string()]).nullable().optional(),
   token: z.string(),
 });
 

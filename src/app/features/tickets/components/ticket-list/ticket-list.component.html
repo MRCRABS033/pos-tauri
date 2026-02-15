@@ -1,0 +1,13 @@
+<ul class="tickets-list">
+  <li
+    *ngFor="let ticket of tickets; let i = index"
+    class="ticket-row"
+    (click)="selectTicket.emit(ticket)"
+  >
+    <div class="ticket-main">
+      <span class="ticket-label">Ticket #{{ ticketNumber(i) }}</span>
+      <span class="ticket-date">{{ ticket.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+    </div>
+    <span class="ticket-meta">Items: {{ ticket.itemsCount }}</span>
+  </li>
+</ul>

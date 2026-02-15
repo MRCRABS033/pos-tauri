@@ -1,0 +1,71 @@
+<div>
+  <p>Corte de {{ username() || "Usuario" }}</p>
+  <p>
+    De {{ cashBox()?.createdAt ? (cashBox()?.createdAt | date: 'hh:mm:ss a') : "-" }}
+    a las {{ cashBox()?.updatedAt ? (cashBox()?.updatedAt | date: 'hh:mm:ss a') : "-" }}
+  </p>
+</div>
+
+@if (loading()) {
+  <p>Cargando resumen...</p>
+} @else if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+} @else {
+  <div class="container">
+    <section>
+      <h1>$ Ventas totales {{ totalSales() | currency: 'MXN' }}</h1>
+      <div>
+        <h2>Dinero en caja</h2>
+        <p>Fondo de caja | {{ cashBox()?.openingBalance | currency: 'MXN' }}</p>
+        <p>Ventas en efectivo | {{ cashBox()?.cashTotal | currency: 'MXN' }}</p>
+        <p>Ventas tarjeta | {{ cashBox()?.cardTotal | currency: 'MXN' }}</p>
+        <p>Entradas | {{ totalEntries() | currency: 'MXN' }}</p>
+        <p>Salidas | {{ totalExits() | currency: 'MXN' }}</p>
+        <p><b>Total en caja | {{ totalInCashBox() | currency: 'MXN' }}</b></p>
+      </div>
+
+      <div>
+        <h2>Entradas de efectivo</h2>
+        @if (cashFlowEntriesArray().length > 0) {
+          @for (item of cashFlowEntriesArray(); track item.id) {
+            <p>- {{ item.amount | currency: 'MXN' }}</p>
+          }
+        } @else {
+          <p>No hay entradas de efectivo.</p>
+        }
+        <p><b>Total entradas: {{ totalEntries() | currency: 'MXN' }}</b></p>
+      </div>
+
+      <div>
+        <h2>Ventas por Departamento</h2>
+        @if (salesByDepartment().length > 0) {
+          @for (item of salesByDepartment(); track item.departmentId ?? item.departmentName) {
+            <p>{{ item.departmentName }} {{ item.totalSales | currency: 'MXN' }}</p>
+          }
+        } @else {
+          <p>No hay ventas por departamento.</p>
+        }
+      </div>
+    </section>
+
+    <section>
+      <h1>Ganancia {{ (cashFlowSummary()?.total ?? 0) | currency: 'MXN' }}</h1>
+      <div>
+        <h2>Ventas</h2>
+        <p>En Efectivo {{ cashBox()?.cashTotal | currency: 'MXN' }}</p>
+        <p>Con Tarjeta de Crédito {{ cashBox()?.cardTotal | currency: 'MXN' }}</p>
+      </div>
+      <div>
+        <h2>Salidas de efectivo</h2>
+        @if (cashFlowExitsArray().length > 0) {
+          @for (item of cashFlowExitsArray(); track item.id) {
+            <p>- {{ item.amount | currency: 'MXN' }}</p>
+          }
+        } @else {
+          <p>No hay salidas de efectivo.</p>
+        }
+        <p><b>Total salidas: {{ totalExits() | currency: 'MXN' }}</b></p>
+      </div>
+    </section>
+  </div>
+}

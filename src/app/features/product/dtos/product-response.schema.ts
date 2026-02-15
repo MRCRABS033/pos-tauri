@@ -1,7 +1,8 @@
 import * as z from "zod";
+import { CategoryResponseSchema } from "../../categories/dtos/category-response.schema";
 
 export const ProductResponseSchema = z.object({
-  id: z.string().uuid(),
+  id: z.string(),
   name: z.string(),
   sku: z.string(),
   priceCost: z.number(),
@@ -9,7 +10,7 @@ export const ProductResponseSchema = z.object({
   stock: z.number(),
   isActive: z.boolean(),
   isAvailable: z.boolean(),
-  categoryId: z.string().uuid().nullable().optional(),
+  category: CategoryResponseSchema.nullable().optional(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

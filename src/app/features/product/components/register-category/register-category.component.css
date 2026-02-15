@@ -1,0 +1,27 @@
+.form-container {
+  display: grid;
+  gap: 8px;
+  max-width: 360px;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+}
+
+button {
+  justify-self: start;
+}
+
+.status {
+  margin: 0;
+  font-weight: 600;
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.status.success {
+  color: var(--success);
+}

@@ -1,0 +1,35 @@
+<div class="cashin-dialog" role="dialog" aria-modal="true" cdkTrapFocus [cdkTrapFocusAutoCapture]="true" tabindex="-1">
+  <h2>Entrada de efectivo</h2>
+  <div class="cashin-actions">
+    <form (ngSubmit)="submit()">
+      <mat-form-field appearance="outline" class="cashin-field">
+        <mat-label>Ingresar</mat-label>
+        <input
+          matInput
+          type="text"
+          inputmode="decimal"
+          pattern="\\d+(\\.\\d{1,2})?"
+          placeholder="cantidad a ingresar"
+          (input)="onAmountInput($event)"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="cashin-field">
+        <mat-label>Motivo</mat-label>
+        <input
+          matInput
+          name="motive"
+          type="text"
+          [ngModel]="motive()"
+          (ngModelChange)="motive.set($event)"
+        />
+      </mat-form-field>
+      <div *ngIf="errorMessage()" class="error-text">
+        {{ errorMessage() }}
+      </div>
+      <div class="cashin-buttons">
+        <button mat-raised-button color="primary" type="submit" [disabled]="submitting()">Aceptar</button>
+        <button mat-stroked-button color="primary" type="button" (click)="close.emit()">Cerrar</button>
+      </div>
+    </form>
+  </div>
+</div>

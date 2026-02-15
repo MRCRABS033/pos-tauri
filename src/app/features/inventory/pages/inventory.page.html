@@ -1,4 +1,92 @@
 <section class="inventory-page">
   <h1>Inventario</h1>
-  <p>Vista base del inventario.</p>
+
+  <menu class="inventory-menu">
+    <button
+      mat-button
+      type="button"
+      class="menu-button"
+      [class.active]="mode() === 'add'"
+      (click)="setMode('add')"
+    >
+      Agregar stock
+    </button>
+    <button
+      mat-button
+      type="button"
+      class="menu-button"
+      [class.active]="mode() === 'set'"
+      (click)="setMode('set')"
+    >
+      Modificar stock total
+    </button>
+  </menu>
+
+  <form class="search-form" [formGroup]="searchForm" (ngSubmit)="onSearch()">
+    <app-search-bar
+      formControlName="sku"
+      label="Buscar por SKU"
+      placeholder="SKU"
+      buttonText="Buscar"
+      [errorMessage]="'Ingresa un SKU válido.'"
+      (search)="onSearch()"
+    ></app-search-bar>
+  </form>
+
+  <p class="status error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="status success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <section class="stock-panel" *ngIf="product">
+    <header class="product-summary">
+      <div>
+        <p class="label">Producto</p>
+        <p class="value">{{ product.name }}</p>
+      </div>
+      <div>
+        <p class="label">SKU</p>
+        <p class="value">{{ product.sku }}</p>
+      </div>
+      <div>
+        <p class="label">Stock actual</p>
+        <p class="value">{{ product.stock }}</p>
+      </div>
+    </header>
+
+    <form class="stock-form" [formGroup]="stockForm" (ngSubmit)="onUpdateStock()" *ngIf="mode() === 'add'">
+      <mat-form-field appearance="outline" class="field">
+        <mat-label>Cantidad a agregar</mat-label>
+        <input
+          matInput
+          type="number"
+          step="1"
+          min="1"
+          formControlName="stock"
+          placeholder="Ej: 3"
+        />
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="submit">Agregar stock</button>
+    </form>
+
+    <form class="stock-form" [formGroup]="stockForm" (ngSubmit)="onUpdateStock()" *ngIf="mode() === 'set'">
+      <mat-form-field appearance="outline" class="field">
+        <mat-label>Stock total</mat-label>
+        <input
+          matInput
+          type="number"
+          step="1"
+          min="0"
+          formControlName="stock"
+          placeholder="Ej: 120"
+        />
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="submit">Actualizar stock total</button>
+    </form>
+  </section>
 </section>
+
+<div class="search-backdrop" *ngIf="showProductSearch()">
+  <app-product-search-modal
+    (close)="onCloseProductSearch()"
+    (selectProduct)="onSelectProduct($event)"
+  ></app-product-search-modal>
+</div>

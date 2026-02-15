@@ -1,21 +1,31 @@
-<table>
-    <tbody>
-    <tr>
+<div class="ticket-scroll">
+  <table>
+    <thead>
+      <tr>
         <th>Producto</th>
+        <th>Categoria</th>
         <th>Codigo</th>
+        <th>Existencia</th>
         <th>Precio por unidad</th>
-        <th>Cantidad</th>
+        <th>Cantidad a vender</th>
         <th>Precio total</th>
-    </tr>
-        @for (item of items; track item.item.sku){
-            <tr app-item-ticket
-                [active]="selectedIndex === $index"
-                [item_name]="item.item.name"
-                [item_price]="item.item.priceSell"
-                [item_sku]="item.item.sku"
-                [item_quantity]="item.quantity"
-
-            > </tr>
-        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of items; track item.item.sku) {
+        <tr
+          app-item-ticket
+          [active]="selectedIndex === $index"
+          [class.active]="selectedIndex === $index"
+          (click)="selectIndex($index)"
+          [item_name]="item.item.name"
+          [item_category]="categoryLabel(item.item)"
+          [item_stock]="item.item.stock"
+          [item_price]="item.item.priceSell"
+          [item_sku]="item.item.sku"
+          [item_quantity]="item.quantity"
+        ></tr>
+      }
     </tbody>
-</table>
+  </table>
+</div>

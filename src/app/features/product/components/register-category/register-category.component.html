@@ -1,0 +1,12 @@
+<div class="form-container">
+  <h2>Registrar Categoria</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre del departamento</mat-label>
+      <input matInput name="name" formControlName="name" />
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit">Guardar</button>
+  </form>
+  <p class="status error" *ngIf="errorMessage()">{{ errorMessage() }}</p>
+  <p class="status success" *ngIf="successMessage()">{{ successMessage() }}</p>
+</div>

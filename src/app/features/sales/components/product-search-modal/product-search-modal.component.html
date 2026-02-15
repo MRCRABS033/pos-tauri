@@ -1,0 +1,43 @@
+<div class="product-search-dialog" role="dialog" aria-modal="true" cdkTrapFocus [cdkTrapFocusAutoCapture]="true" tabindex="-1">
+  <h2>Buscar producto</h2>
+  <form class="search-row" (ngSubmit)="onSearch()">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Nombre del producto</mat-label>
+      <input
+        matInput
+        name="term"
+        type="text"
+        placeholder="Nombre del producto..."
+        [ngModel]="term()"
+        (ngModelChange)="term.set($event)"
+        autofocus
+      />
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit">Buscar</button>
+  </form>
+
+  <div *ngIf="loading()" class="state-text">Buscando...</div>
+  <div *ngIf="!loading() && errorMessage()" class="state-text error">
+    {{ errorMessage() }}
+  </div>
+  <div *ngIf="!loading() && !errorMessage() && hasSearched() && results().length === 0" class="state-text">
+    Sin resultados.
+  </div>
+  <div *ngIf="!loading() && !errorMessage() && !hasSearched() && results().length === 0" class="state-text">
+    Escribe un nombre y presiona Buscar.
+  </div>
+
+  <ul *ngIf="results().length > 0" class="results-list">
+    <li *ngFor="let item of results()" class="result-row" (click)="onSelect(item)">
+      <div>
+        <strong>{{ item.name }}</strong>
+        <div class="sku">SKU: {{ item.sku }}</div>
+      </div>
+      <span class="price">{{ item.priceSell | currency:'MXN' }}</span>
+    </li>
+  </ul>
+
+  <div class="actions">
+    <button mat-stroked-button color="primary" type="button" (click)="close.emit()">Cerrar</button>
+  </div>
+</div>

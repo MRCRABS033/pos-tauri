@@ -1,0 +1,45 @@
+.tickets-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ticket-row:hover {
+  box-shadow: 0 10px 20px rgba(20, 17, 15, 0.12);
+  transform: translateY(-1px);
+}
+
+.ticket-main {
+  display: grid;
+  gap: 4px;
+}
+
+.ticket-label {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ticket-date {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.ticket-meta {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}

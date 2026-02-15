@@ -6,23 +6,24 @@
     </header>
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()" autocomplete="off">
-      <label>
-        Usuario
-        <input name="email" formControlName="email" placeholder="correo" />
-      </label>
+      <mat-form-field appearance="outline">
+        <mat-label>Usuario</mat-label>
+        <input matInput name="email" formControlName="email" placeholder="correo" />
+      </mat-form-field>
 
-      <label>
-        Contrasena
+      <mat-form-field appearance="outline">
+        <mat-label>Contrasena</mat-label>
         <input
+          matInput
           name="password"
           formControlName="password"
           type="password"
           placeholder="********"
         />
-      </label>
+      </mat-form-field>
 
       <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
-      <button type="submit">Entrar</button>
+      <button mat-raised-button color="primary" type="submit">Entrar</button>
     </form>
   </div>
 </section>

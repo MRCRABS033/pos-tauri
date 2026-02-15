@@ -1,54 +1,47 @@
 <div class="form-container">
   <h2>Registrar producto</h2>
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
-    <label>
-      Nombre del producto
-      <input name="name" formControlName="name" />
-    </label>
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre del producto</mat-label>
+      <input matInput name="name" formControlName="name" />
+    </mat-form-field>
 
-    <label>
-      Código
-      <input name="sku" formControlName="sku" />
-    </label>
+    <mat-form-field appearance="outline">
+      <mat-label>Código</mat-label>
+      <input matInput name="sku" formControlName="sku" />
+    </mat-form-field>
 
-    <label>
-      Precio costo
-      <input name="priceCost" formControlName="priceCost" type="number" />
-    </label>
+    <mat-form-field appearance="outline">
+      <mat-label>Precio costo</mat-label>
+      <input matInput name="priceCost" formControlName="priceCost" type="number" />
+    </mat-form-field>
 
-    <label>
-      Precio venta
-      <input name="priceSell" formControlName="priceSell" type="number" />
-    </label>
+    <mat-form-field appearance="outline">
+      <mat-label>Precio venta</mat-label>
+      <input matInput name="priceSell" formControlName="priceSell" type="number" />
+    </mat-form-field>
 
-    <label>
-      Cantidad
-      <input name="stock" formControlName="stock" type="number" />
-    </label>
+    <mat-form-field appearance="outline">
+      <mat-label>Cantidad</mat-label>
+      <input matInput name="stock" formControlName="stock" type="number" />
+    </mat-form-field>
 
-    <label>
-      Categoría (opcional)
-      <select name="categoryId" formControlName="categoryId">
-        <option value="">Sin categoría</option>
-        <option *ngFor="let category of categories" [value]="category.id">
+    <mat-form-field appearance="outline">
+      <mat-label>Categoría (opcional)</mat-label>
+      <mat-select name="categoryId" formControlName="categoryId">
+        <mat-option value="">Sin categoría</mat-option>
+        <mat-option *ngFor="let category of categories" [value]="category.id">
           {{ category.name }}
-        </option>
-      </select>
-    </label>
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
 
-    <label class="toggle">
-      <input type="checkbox" formControlName="isActive" />
-      Activo
-    </label>
-
-    <label class="toggle">
-      <input type="checkbox" formControlName="isAvailable" />
-      Disponible
-    </label>
+    <mat-checkbox formControlName="isActive">Activo</mat-checkbox>
+    <mat-checkbox formControlName="isAvailable">Disponible</mat-checkbox>
 
     <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
     <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
 
-    <button type="submit">Guardar</button>
+    <button mat-raised-button color="primary" type="submit">Guardar</button>
   </form>
 </div>

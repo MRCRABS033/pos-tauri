@@ -1,6 +1,11 @@
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { MatButtonModule } from "@angular/material/button";
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatSelectModule } from "@angular/material/select";
 
 import { CategoryResponseDto } from "../../../categories/dtos/category-response.schema";
 import { ProductCreateDto } from "../../dtos/product-create.schema";
@@ -11,7 +16,15 @@ import { productFormValidators } from "../../validators";
 @Component({
   selector: "app-register-form",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatCheckboxModule,
+    MatButtonModule,
+  ],
   templateUrl: "./register-form.component.html",
   styleUrl: "./register-form.component.css",
 })

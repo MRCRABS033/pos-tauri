@@ -1,0 +1,101 @@
+<section class="permissions-page">
+  <header class="permissions-header">
+    <h1>Gestión de permisos</h1>
+    <p>Solo el responsable puede otorgar o revocar permisos.</p>
+  </header>
+
+  <app-ui-state-panel
+    *ngIf="!canManagePermissions"
+    kind="error"
+    message="Solo el responsable puede gestionar permisos"
+  />
+
+  <ng-container *ngIf="canManagePermissions">
+    <section class="card users-card">
+      <div class="row users-toolbar">
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>Buscar usuario</mat-label>
+          <input
+            matInput
+            type="text"
+            [ngModel]="facade.userSearch"
+            (ngModelChange)="facade.updateUserSearch($event)"
+            placeholder="Nombre o email"
+          />
+        </mat-form-field>
+        <button mat-stroked-button type="button" (click)="facade.loadUsers()" [disabled]="facade.usersLoading()">
+          {{ facade.usersLoading() ? "Actualizando..." : "Actualizar lista" }}
+        </button>
+      </div>
+
+      <p *ngIf="facade.usersError()" class="feedback error">{{ facade.usersError() }}</p>
+
+      <div *ngIf="facade.usersLoading()" class="muted">Cargando usuarios...</div>
+      <div *ngIf="!facade.usersLoading() && facade.filteredUsers().length === 0" class="muted">No hay usuarios para mostrar.</div>
+
+      <div class="users-list" *ngIf="!facade.usersLoading() && facade.filteredUsers().length > 0">
+        <button
+          type="button"
+          class="user-row"
+          *ngFor="let user of facade.filteredUsers()"
+          [class.active]="facade.selectedUser()?.id === user.id"
+          (click)="facade.selectUser(user)"
+        >
+          <strong>{{ user.name }} {{ user.lastName }}</strong>
+          <span>{{ user.email || 'Sin email' }}</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>User seleccionado</mat-label>
+          <input
+            matInput
+            type="text"
+            [value]="facade.selectedUser() ? (facade.selectedUser()?.name + ' ' + facade.selectedUser()?.lastName) : ''"
+            readonly
+          />
+        </mat-form-field>
+        <button
+          mat-raised-button
+          color="primary"
+          type="button"
+          (click)="facade.loadPermissions()"
+          [disabled]="facade.loading() || !facade.userId"
+        >
+          {{ facade.loading() ? "Cargando..." : "Cargar permisos" }}
+        </button>
+      </div>
+
+      <p *ngIf="facade.errorMessage()" class="feedback error">{{ facade.errorMessage() }}</p>
+      <p *ngIf="facade.successMessage()" class="feedback success">{{ facade.successMessage() }}</p>
+    </section>
+
+    <section class="card" *ngIf="facade.permissions()">
+      <h2>Permisos del usuario</h2>
+
+      <div class="permissions-grid" *ngIf="facade.permissionEntries().length > 0; else noPermissions">
+        <label class="permission-row" *ngFor="let item of facade.permissionEntries()">
+          <span>{{ item[0] }}</span>
+          <input
+            type="checkbox"
+            [checked]="item[1]"
+            (change)="facade.onPermissionToggle(item[0], $event)"
+          />
+        </label>
+      </div>
+
+      <ng-template #noPermissions>
+        <p class="muted">No se encontraron permisos para este usuario.</p>
+      </ng-template>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" type="button" (click)="facade.savePermissions()" [disabled]="facade.saving()">
+          {{ facade.saving() ? "Guardando..." : "Guardar cambios" }}
+        </button>
+      </div>
+    </section>
+  </ng-container>
+</section>

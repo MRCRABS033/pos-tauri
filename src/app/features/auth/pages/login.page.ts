@@ -1,6 +1,9 @@
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { MatButtonModule } from "@angular/material/button";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
 import { Router } from "@angular/router";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { firstValueFrom } from "rxjs";
@@ -10,7 +13,7 @@ import { loginFormValidators } from "../validators/forms/login-form.validator";
 @Component({
   selector: "app-login-page",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule],
   templateUrl: "./login.page.html",
   styleUrl: "./login.page.css",
 })

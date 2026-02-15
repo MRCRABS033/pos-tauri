@@ -1,36 +1,98 @@
 <section class="sales-page">
   <h1>Ventas</h1>
-  <div class="search-bar">
-    <label class="search-label">
-      Codigo de barras
-      <div class="search-field">
-        <input
-          placeholder="Buscar por codigo..."
-          [ngModel]="barcode()"
-          (ngModelChange)="barcode.set($event)"
-          (keydown.enter)="onSearch()"
-          (blur)="showValidation.set(true)"
-          [class.invalid]="showValidation() && !barcode().trim()"
-          [class.shake]="shakeInput()"
-          (animationend)="onShakeEnd()"
-          autofocus
-        />
-        <button type="button" (click)="onSearch()">Buscar</button>
-      </div>
-    </label>
-    <p class="field-error" *ngIf="showValidation() && !barcode().trim()">
-      Ingresa un codigo para buscar.
-    </p>
-  </div>
+  <app-search-bar
+    [ngModel]="barcode()"
+    (ngModelChange)="barcode.set($event)"
+    label="Codigo de barras"
+    placeholder="Buscar por codigo..."
+    buttonText="Buscar"
+    [errorMessage]="'Ingresa un codigo para buscar.'"
+    [invalid]="showValidation() && !barcode().trim()"
+    [shake]="shakeInput()"
+    [autofocus]="true"
+    [clearOnSearch]="true"
+    (search)="onSearch()"
+    (inputBlur)="showValidation.set(true)"
+    (shakeEnd)="onShakeEnd()"
+  ></app-search-bar>
   <div class="ticket-container">
     <app-ticket
-      [items]="productList()"
+      [items]="facade.productList()"
+      [blocked]="showCheckout()"
       (quantityChange)="onQuantityChange($event)"
     ></app-ticket>
   </div>
 
     <footer class="sales-total">
         <div>Total</div>
-        <div class="amount">{{ total() | currency:'MXN' }}</div>
+        <div class="amount">{{ facade.total() | currency:'MXN' }}</div>
     </footer>
 </section>
+
+<div class="error-overlay" *ngIf="errorMessage()" role="alert" aria-live="assertive">
+  <div class="error-modal">
+    {{ errorMessage() }}
+  </div>
+</div>
+
+<div class="checkout-backdrop" *ngIf="showCheckout()">
+  <div class="checkout-dialog" role="dialog" aria-modal="true" cdkTrapFocus [cdkTrapFocusAutoCapture]="true" tabindex="-1">
+    <h2>Cobro</h2>
+    <p class="checkout-total">
+      Total a cobrar:
+      <strong>{{ facade.total() | currency:'MXN' }}</strong>
+    </p>
+    <section class="checkout-payment">
+      <p class="checkout-label">Método de pago</p>
+      <div class="checkout-payment-options">
+        <button
+          mat-stroked-button
+          type="button"
+          [class.active-payment]="paymentType() === 0"
+          (click)="paymentType.set(0)"
+        >
+          Efectivo
+        </button>
+        <button
+          mat-stroked-button
+          type="button"
+          [class.active-payment]="paymentType() === 1"
+          (click)="paymentType.set(1)"
+        >
+          Tarjeta
+        </button>
+      </div>
+    </section>
+    <div class="checkout-actions">
+      <button mat-stroked-button color="primary" type="button" (click)="onCancelCheckout()">
+        Cancelar
+      </button>
+      <button mat-raised-button color="primary" type="button" (click)="onConfirmCheckout()" autofocus>
+        Cobrar
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="cashout-backdrop" *ngIf="showCashOut()">
+  <app-cashout-modal
+    [cashBoxId]="cashBoxId()"
+    [cashTotal]="cashTotal()"
+    (close)="onCloseCashOut()"
+    (completed)="reloadCashBox()"
+  ></app-cashout-modal>
+</div>
+<div class="cashout-backdrop" *ngIf="showCashIn()">
+  <app-cash-in-modal
+    [cashBoxId]="cashBoxId()"
+    (close)="onCloseCashIn()"
+    (completed)="reloadCashBox()"
+  ></app-cash-in-modal>
+</div>
+
+<div class="cashout-backdrop" *ngIf="showProductSearch()">
+  <app-product-search-modal
+    (close)="onCloseProductSearch()"
+    (selectProduct)="onSelectProduct($event)"
+  ></app-product-search-modal>
+</div>

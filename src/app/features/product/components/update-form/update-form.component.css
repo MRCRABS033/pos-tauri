@@ -1,0 +1,62 @@
+.update-container {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 900px);
+}
+
+.search-form {
+  display: grid;
+  gap: 8px;
+}
+
+.search-field {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+form > mat-form-field,
+form > button {
+  grid-column: span 1;
+}
+
+form > mat-checkbox {
+  grid-column: span 1;
+}
+
+form > button {
+  justify-self: start;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.success {
+  margin: 0;
+  color: var(--success);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.search-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+}

@@ -1,5 +1,5 @@
 import * as z from "zod";
-
+import { categoryResponseSchema } from "./category-response.schema";
 export const ProductUpdateSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
@@ -10,6 +10,7 @@ export const ProductUpdateSchema = z.object({
   isActive: z.boolean(),
   isAvailable: z.boolean(),
   categoryId: z.string().uuid().nullable().optional(),
+  category: categoryResponseSchema.nullable().optional()
 });
 
 export type ProductUpdateDto = z.infer<typeof ProductUpdateSchema>;

@@ -1,0 +1,148 @@
+<section class="tickets-page">
+  <header class="tickets-header">
+    <div>
+      <p class="tickets-kicker">Sesión activa</p>
+      <h1>Tickets</h1>
+      <p class="tickets-subtitle" *ngIf="cashBoxId()">Usuario: {{ userName() }}</p>
+    </div>
+  </header>
+
+  <section class="cashbox-filter">
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>Buscar sesiones por día</mat-label>
+      <input
+        matInput
+        type="date"
+        [ngModel]="selectedDate()"
+        (ngModelChange)="onDateChange($event)"
+      />
+    </mat-form-field>
+  </section>
+
+  <div class="tickets-layout">
+    <section class="cashbox-pane">
+      <div *ngIf="cashBoxesLoading()" class="state-card">Cargando sesiones...</div>
+      <div *ngIf="!cashBoxesLoading() && cashBoxesError()" class="state-card error">
+        {{ cashBoxesError() }}
+      </div>
+      <div *ngIf="!cashBoxesLoading() && selectedDate() && cashBoxes().length === 0" class="state-card">
+        No hay sesiones para la fecha seleccionada.
+      </div>
+
+      <ul *ngIf="cashBoxes().length > 0" class="cashbox-list">
+        <li
+          *ngFor="let box of cashBoxes()"
+          class="cashbox-row"
+          [class.active]="selectedCashBoxId() === box.id"
+          (click)="selectCashBox(box)"
+        >
+      <span>Fecha: {{ box.createdAt | date:'dd/MM/yyyy' }}</span>
+      <span>Hora inicio: {{ box.createdAt | date:'HH:mm' }}</span>
+      <span *ngIf="isCashBoxOpen(box)">Abierto</span>
+      <span *ngIf="!isCashBoxOpen(box)">Hora fin: {{ box.updatedAt | date:'HH:mm' }}</span>
+      <span>Usuario: {{ userLabel(box.userId) }}</span>
+    </li>
+  </ul>
+    </section>
+
+    <section class="tickets-pane">
+      <div *ngIf="loading()" class="state-card">Cargando tickets...</div>
+      <div *ngIf="!loading() && errorMessage()" class="state-card error">
+        {{ errorMessage() }}
+      </div>
+      <div *ngIf="!loading() && !errorMessage() && tickets().length === 0" class="state-card">
+        No hay tickets para la sesión abierta.
+      </div>
+
+      <app-ticket-list
+        *ngIf="tickets().length > 0"
+        [tickets]="tickets()"
+        (selectTicket)="openDetails($event)"
+      ></app-ticket-list>
+    </section>
+  </div>
+</section>
+
+<div class="ticket-backdrop" *ngIf="selectedTicket() || detailsLoading()">
+  <div class="ticket-dialog" role="dialog" aria-modal="true" cdkTrapFocus [cdkTrapFocusAutoCapture]="true" tabindex="-1">
+    <h2>Detalle de ticket</h2>
+    <p class="ticket-subtitle" *ngIf="selectedTicket()">
+      {{ selectedTicket()?.createdAt | date:'dd/MM/yyyy HH:mm' }}
+    </p>
+
+    <div *ngIf="detailsLoading()" class="state-card">Cargando detalle...</div>
+    <div *ngIf="!detailsLoading() && detailsError()" class="state-card error">
+      {{ detailsError() }}
+    </div>
+
+    <div *ngIf="!detailsLoading() && selectedTicket()">
+      <div class="ticket-items">
+        <div
+          class="ticket-item"
+          *ngFor="let item of selectedTicket()?.items"
+          [class.returned]="returnedByItemId()[item.id] > 0"
+        >
+          <span class="item-name">
+            {{ returnedByItemId()[item.id] > 0 ? 'Devuelto ' : '' }}
+            {{ item.productName || 'Producto' }}
+          </span>
+          <span class="item-qty">
+            {{ item.quantity }} x {{ item.unitPrice | currency:'MXN' }}
+          </span>
+          <span class="item-total">{{ lineTotal(item.quantity, item.unitPrice) | currency:'MXN' }}</span>
+        </div>
+      </div>
+      <div class="ticket-total">
+        <span>Total</span>
+        <strong>{{ saleTotal(selectedTicket()) | currency:'MXN' }}</strong>
+      </div>
+    </div>
+
+    <div class="ticket-actions">
+      <button mat-stroked-button color="primary" type="button" (click)="closeDetails()">Cerrar</button>
+      <button mat-raised-button color="primary" type="button" (click)="openReturn()">Devolver</button>
+    </div>
+  </div>
+</div>
+
+<div class="ticket-backdrop" *ngIf="showReturnModal()">
+  <div class="ticket-dialog" role="dialog" aria-modal="true" cdkTrapFocus [cdkTrapFocusAutoCapture]="true" tabindex="-1">
+    <h2>Devolución</h2>
+    <p class="ticket-subtitle" *ngIf="selectedTicket()">
+      Ticket: {{ selectedTicket()?.createdAt | date:'dd/MM/yyyy HH:mm' }}
+    </p>
+
+    <div class="ticket-items" *ngIf="selectedTicket()">
+      <div class="ticket-item" *ngFor="let item of selectedTicket()?.items">
+        <span class="item-name">{{ item.productName || 'Producto' }}</span>
+        <span class="item-qty">{{ item.quantity }} x {{ item.unitPrice | currency:'MXN' }}</span>
+        <input
+          type="number"
+          min="0"
+          [max]="item.quantity"
+          placeholder="0"
+          (input)="onReturnQuantityInput(item.id, $event)"
+        />
+      </div>
+    </div>
+
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>Motivo</mat-label>
+      <input matInput [ngModel]="returnReason()" (ngModelChange)="returnReason.set($event)" />
+    </mat-form-field>
+
+    <div *ngIf="returnError()" class="state-card error">
+      {{ returnError() }}
+    </div>
+
+    <div class="ticket-actions">
+      <button mat-stroked-button color="primary" type="button" (click)="closeReturn()">Cancelar</button>
+      <button mat-stroked-button color="primary" type="button" [disabled]="returnSubmitting()" (click)="returnAll()">
+        Devolver todo
+      </button>
+      <button mat-raised-button color="primary" type="button" [disabled]="returnSubmitting()" (click)="submitReturn()">
+        Guardar devolución
+      </button>
+    </div>
+  </div>
+</div>

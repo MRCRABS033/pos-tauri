@@ -9,7 +9,9 @@ import { Component, HostBinding, Input } from "@angular/core";
 })
 export class ItemTicketComponent {
   @Input() item_name: string = "";
+  @Input() item_category: string = "";
   @Input() item_price: number = 0
+  @Input() item_stock: number = 0
   @Input() item_quantity: number = 1
   @Input() item_sku: string = ""
   @Input() quantity: number = 1

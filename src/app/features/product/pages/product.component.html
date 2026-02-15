@@ -1,1 +1,37 @@
-<app-register-form></app-register-form>
+<div>
+    <menu class="product-menu">
+        <button
+          mat-button
+          type="button"
+          class="menu-button"
+          [class.active]="toggle()"
+          (click)="toggle.set(true)"
+        >
+          Registrar
+        </button>
+        <button
+          mat-button
+          type="button"
+          class="menu-button"
+          [class.active]="!toggle()"
+          (click)="toggle.set(false)"
+        >
+          Modificar
+        </button>
+    </menu>
+    <div class="product-content">
+        <section>
+            @if(toggle()){
+                <div class="product-grid">
+                    <app-register-form></app-register-form>
+                    <app-register-category></app-register-category>
+                </div>
+            }@else{
+                <app-update-form></app-update-form>
+            }
+        </section>
+        <section>
+
+        </section>
+    </div>
+</div>

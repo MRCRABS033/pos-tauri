@@ -1,7 +1,7 @@
 import * as z from "zod";
 
 export const CategoryResponseSchema = z.object({
-  id: z.string().uuid(),
+  id: z.string(),
   name: z.string(),
 });
 

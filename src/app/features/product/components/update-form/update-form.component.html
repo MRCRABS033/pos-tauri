@@ -1,1 +1,66 @@
-<p>update-form works!</p>
+<div class="update-container">
+  <h2>Actualizar producto</h2>
+
+  <form class="search-form" [formGroup]="searchForm" (ngSubmit)="onSearch()">
+    <app-search-bar
+      formControlName="sku"
+      label="Buscar por SKU"
+      placeholder="SKU"
+      buttonText="Buscar"
+      [errorMessage]="'Ingresa un SKU válido.'"
+      (search)="onSearch()"
+    ></app-search-bar>
+  </form>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <form *ngIf="showForm" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre del producto</mat-label>
+      <input matInput name="name" formControlName="name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Código</mat-label>
+      <input matInput name="sku" formControlName="sku" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Precio costo</mat-label>
+      <input matInput name="priceCost" formControlName="priceCost" type="number" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Precio venta</mat-label>
+      <input matInput name="priceSell" formControlName="priceSell" type="number" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Cantidad</mat-label>
+      <input matInput name="stock" formControlName="stock" type="number" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Categoría (opcional)</mat-label>
+      <mat-select name="categoryId" formControlName="categoryId">
+        <mat-option value="">Sin categoría</mat-option>
+        <mat-option *ngFor="let category of categories" [value]="category.id">
+          {{ category.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-checkbox formControlName="isActive">Activo</mat-checkbox>
+    <mat-checkbox formControlName="isAvailable">Disponible</mat-checkbox>
+
+    <button mat-raised-button color="primary" type="submit">Actualizar</button>
+  </form>
+</div>
+
+<div class="search-backdrop" *ngIf="showProductSearch()">
+  <app-product-search-modal
+    (close)="onCloseProductSearch()"
+    (selectProduct)="onSelectProduct($event)"
+  ></app-product-search-modal>
+</div>
