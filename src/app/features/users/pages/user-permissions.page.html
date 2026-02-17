@@ -1,101 +1,231 @@
-<section class="permissions-page">
-  <header class="permissions-header">
-    <h1>Gestión de permisos</h1>
-    <p>Solo el responsable puede otorgar o revocar permisos.</p>
-  </header>
+<section class="admin-layout">
+  <aside class="left-menu">
+    <mat-nav-list>
+      <a
+        mat-list-item
+        *ngFor="let section of sections"
+        class="admin-link"
+        [class.menu-link-active]="activeSection === section.id"
+        (click)="setSection(section.id)"
+      >
+        {{ section.label }}
+      </a>
+    </mat-nav-list>
+  </aside>
 
-  <app-ui-state-panel
-    *ngIf="!canManagePermissions"
-    kind="error"
-    message="Solo el responsable puede gestionar permisos"
-  />
+  <main class="right-view">
+    <header class="permissions-header">
+      <h1>Admin Panel</h1>
+      <p>Solo el administrador puede crear usuarios, editarlos y gestionar permisos.</p>
+    </header>
 
-  <ng-container *ngIf="canManagePermissions">
-    <section class="card users-card">
-      <div class="row users-toolbar">
-        <mat-form-field appearance="outline" class="field">
-          <mat-label>Buscar usuario</mat-label>
-          <input
-            matInput
-            type="text"
-            [ngModel]="facade.userSearch"
-            (ngModelChange)="facade.updateUserSearch($event)"
-            placeholder="Nombre o email"
-          />
-        </mat-form-field>
-        <button mat-stroked-button type="button" (click)="facade.loadUsers()" [disabled]="facade.usersLoading()">
-          {{ facade.usersLoading() ? "Actualizando..." : "Actualizar lista" }}
-        </button>
-      </div>
+    <app-ui-state-panel
+      *ngIf="!canManagePermissions"
+      kind="error"
+      message="Solo el administrador puede gestionar permisos"
+    />
 
-      <p *ngIf="facade.usersError()" class="feedback error">{{ facade.usersError() }}</p>
+    <ng-container *ngIf="canManagePermissions">
+      <section class="card users-card" *ngIf="activeSection === 'users'">
+        <div class="row users-toolbar">
+          <mat-form-field appearance="outline" class="field">
+            <mat-label>Buscar usuario</mat-label>
+            <input
+              matInput
+              type="text"
+              [ngModel]="facade.userSearch"
+              (ngModelChange)="facade.updateUserSearch($event)"
+              placeholder="Nombre o email"
+            />
+          </mat-form-field>
+          <button mat-stroked-button type="button" (click)="facade.loadUsers()" [disabled]="facade.usersLoading()">
+            {{ facade.usersLoading() ? "Actualizando..." : "Actualizar lista" }}
+          </button>
+        </div>
 
-      <div *ngIf="facade.usersLoading()" class="muted">Cargando usuarios...</div>
-      <div *ngIf="!facade.usersLoading() && facade.filteredUsers().length === 0" class="muted">No hay usuarios para mostrar.</div>
+        <p *ngIf="facade.usersError()" class="feedback error">{{ facade.usersError() }}</p>
 
-      <div class="users-list" *ngIf="!facade.usersLoading() && facade.filteredUsers().length > 0">
-        <button
-          type="button"
-          class="user-row"
-          *ngFor="let user of facade.filteredUsers()"
-          [class.active]="facade.selectedUser()?.id === user.id"
-          (click)="facade.selectUser(user)"
-        >
-          <strong>{{ user.name }} {{ user.lastName }}</strong>
-          <span>{{ user.email || 'Sin email' }}</span>
-        </button>
-      </div>
-    </section>
+        <div *ngIf="facade.usersLoading()" class="muted">Cargando usuarios...</div>
+        <div *ngIf="!facade.usersLoading() && facade.filteredUsers().length === 0" class="muted">
+          No hay usuarios para mostrar.
+        </div>
 
-    <section class="card">
-      <div class="row">
-        <mat-form-field appearance="outline" class="field">
-          <mat-label>User seleccionado</mat-label>
-          <input
-            matInput
-            type="text"
-            [value]="facade.selectedUser() ? (facade.selectedUser()?.name + ' ' + facade.selectedUser()?.lastName) : ''"
-            readonly
-          />
-        </mat-form-field>
-        <button
-          mat-raised-button
-          color="primary"
-          type="button"
-          (click)="facade.loadPermissions()"
-          [disabled]="facade.loading() || !facade.userId"
-        >
-          {{ facade.loading() ? "Cargando..." : "Cargar permisos" }}
-        </button>
-      </div>
+        <div class="users-list" *ngIf="!facade.usersLoading() && facade.filteredUsers().length > 0">
+          <button
+            type="button"
+            class="user-row"
+            *ngFor="let user of facade.filteredUsers()"
+            [class.active]="facade.selectedUser()?.id === user.id"
+            (click)="facade.selectUser(user)"
+          >
+            <strong>{{ user.name }} {{ user.lastName }}</strong>
+            <span>{{ user.email || 'Sin email' }}</span>
+          </button>
+        </div>
 
-      <p *ngIf="facade.errorMessage()" class="feedback error">{{ facade.errorMessage() }}</p>
-      <p *ngIf="facade.successMessage()" class="feedback success">{{ facade.successMessage() }}</p>
-    </section>
+        <p *ngIf="facade.userActionError()" class="feedback error">{{ facade.userActionError() }}</p>
+        <p *ngIf="facade.userActionSuccess()" class="feedback success">{{ facade.userActionSuccess() }}</p>
 
-    <section class="card" *ngIf="facade.permissions()">
-      <h2>Permisos del usuario</h2>
+        <div class="forms-grid">
+          <section class="sub-card">
+            <h2>Crear usuario</h2>
+            <div class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Nombre</mat-label>
+                <input matInput type="text" [(ngModel)]="facade.createModel.name" />
+              </mat-form-field>
 
-      <div class="permissions-grid" *ngIf="facade.permissionEntries().length > 0; else noPermissions">
-        <label class="permission-row" *ngFor="let item of facade.permissionEntries()">
-          <span>{{ item[0] }}</span>
-          <input
-            type="checkbox"
-            [checked]="item[1]"
-            (change)="facade.onPermissionToggle(item[0], $event)"
-          />
-        </label>
-      </div>
+              <mat-form-field appearance="outline">
+                <mat-label>Apellido</mat-label>
+                <input matInput type="text" [(ngModel)]="facade.createModel.lastName" />
+              </mat-form-field>
 
-      <ng-template #noPermissions>
-        <p class="muted">No se encontraron permisos para este usuario.</p>
-      </ng-template>
+              <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input matInput type="email" [(ngModel)]="facade.createModel.email" />
+              </mat-form-field>
 
-      <div class="actions">
-        <button mat-raised-button color="primary" type="button" (click)="facade.savePermissions()" [disabled]="facade.saving()">
-          {{ facade.saving() ? "Guardando..." : "Guardar cambios" }}
-        </button>
-      </div>
-    </section>
-  </ng-container>
+              <mat-form-field appearance="outline">
+                <mat-label>Password</mat-label>
+                <input matInput type="password" minlength="8" [(ngModel)]="facade.createModel.password" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Teléfono (opcional)</mat-label>
+                <input matInput type="text" [(ngModel)]="facade.createModel.phone" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Rol</mat-label>
+                <input matInput type="text" list="admin-roles-create" [(ngModel)]="facade.createModel.role" />
+              </mat-form-field>
+              <datalist id="admin-roles-create">
+                <option *ngFor="let role of facade.roles" [value]="role"></option>
+              </datalist>
+
+              <label class="toggle-row">
+                <input type="checkbox" [(ngModel)]="facade.createModel.isActive" />
+                <span>Activo</span>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button mat-raised-button color="primary" type="button" (click)="facade.createUser()" [disabled]="facade.creating()">
+                {{ facade.creating() ? "Creando..." : "Crear usuario" }}
+              </button>
+            </div>
+          </section>
+
+          <section class="sub-card">
+            <h2>Editar usuario seleccionado</h2>
+            <p class="muted" *ngIf="!facade.selectedUser()">Selecciona un usuario de la lista para editarlo.</p>
+            <div class="form-grid" *ngIf="facade.selectedUser()">
+              <mat-form-field appearance="outline">
+                <mat-label>Nombre</mat-label>
+                <input matInput type="text" [(ngModel)]="facade.editModel.name" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Apellido</mat-label>
+                <input matInput type="text" [(ngModel)]="facade.editModel.lastName" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input matInput type="email" [(ngModel)]="facade.editModel.email" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Nueva password (opcional)</mat-label>
+                <input matInput type="password" minlength="8" [(ngModel)]="facade.editModel.password" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Teléfono (opcional)</mat-label>
+                <input matInput type="text" [(ngModel)]="facade.editModel.phone" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Rol</mat-label>
+                <input matInput type="text" list="admin-roles-edit" [(ngModel)]="facade.editModel.role" />
+              </mat-form-field>
+              <datalist id="admin-roles-edit">
+                <option *ngFor="let role of facade.roles" [value]="role"></option>
+              </datalist>
+
+              <label class="toggle-row">
+                <input type="checkbox" [(ngModel)]="facade.editModel.isActive" />
+                <span>Activo</span>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button
+                mat-raised-button
+                color="primary"
+                type="button"
+                (click)="facade.updateSelectedUser()"
+                [disabled]="facade.updatingUser() || !facade.selectedUser()"
+              >
+                {{ facade.updatingUser() ? "Guardando..." : "Guardar usuario" }}
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <ng-container *ngIf="activeSection === 'permissions'">
+        <section class="card">
+          <div class="row">
+            <mat-form-field appearance="outline" class="field">
+              <mat-label>Usuario seleccionado</mat-label>
+              <input
+                matInput
+                type="text"
+                [value]="facade.selectedUser() ? (facade.selectedUser()?.name + ' ' + facade.selectedUser()?.lastName) : ''"
+                readonly
+              />
+            </mat-form-field>
+            <button
+              mat-raised-button
+              color="primary"
+              type="button"
+              (click)="facade.loadPermissions()"
+              [disabled]="facade.loading() || !facade.userId"
+            >
+              {{ facade.loading() ? "Cargando..." : "Cargar permisos" }}
+            </button>
+          </div>
+
+          <p *ngIf="facade.errorMessage()" class="feedback error">{{ facade.errorMessage() }}</p>
+          <p *ngIf="facade.successMessage()" class="feedback success">{{ facade.successMessage() }}</p>
+        </section>
+
+        <section class="card" *ngIf="facade.permissions()">
+          <h2>Permisos del usuario</h2>
+
+          <div class="permissions-grid" *ngIf="facade.permissionEntries().length > 0; else noPermissions">
+            <label class="permission-row" *ngFor="let item of facade.permissionEntries()">
+              <span>{{ item[0] }}</span>
+              <input
+                type="checkbox"
+                [checked]="item[1]"
+                (change)="facade.onPermissionToggle(item[0], $event)"
+              />
+            </label>
+          </div>
+
+          <ng-template #noPermissions>
+            <p class="muted">No se encontraron permisos para este usuario.</p>
+          </ng-template>
+
+          <div class="actions">
+            <button mat-raised-button color="primary" type="button" (click)="facade.savePermissions()" [disabled]="facade.saving()">
+              {{ facade.saving() ? "Guardando..." : "Guardar cambios" }}
+            </button>
+          </div>
+        </section>
+      </ng-container>
+    </ng-container>
+  </main>
 </section>

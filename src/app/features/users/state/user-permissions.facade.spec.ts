@@ -12,12 +12,12 @@ describe("UserPermissionsFacade", () => {
   let userStub: jasmine.SpyObj<UserService>;
 
   beforeEach(() => {
-    authStub = jasmine.createSpyObj<AuthService>("AuthService", ["isOwner"]);
+    authStub = jasmine.createSpyObj<AuthService>("AuthService", ["isAdmin"]);
     userStub = jasmine.createSpyObj<UserService>("UserService", ["GetAll", "GetPermissions", "UpdatePermissions"]);
-    authStub.isOwner.and.returnValue(true);
+    authStub.isAdmin.and.returnValue(true);
     userStub.GetAll.and.returnValue(of([]));
-    userStub.GetPermissions.and.returnValue(of({ "sales.view": true }));
-    userStub.UpdatePermissions.and.returnValue(of({ "sales.view": true }));
+    userStub.GetPermissions.and.returnValue(of({ "products.read": true }));
+    userStub.UpdatePermissions.and.returnValue(of({ "products.read": true }));
 
     TestBed.configureTestingModule({
       providers: [
@@ -30,7 +30,7 @@ describe("UserPermissionsFacade", () => {
     facade = TestBed.inject(UserPermissionsFacade);
   });
 
-  it("loads users only for owner", () => {
+  it("loads users only for admin", () => {
     facade.initialize();
     expect(userStub.GetAll).toHaveBeenCalled();
   });
@@ -43,6 +43,6 @@ describe("UserPermissionsFacade", () => {
 
     facade.loadPermissions();
 
-    expect(facade.errorMessage()).toBe("Solo el responsable puede gestionar permisos");
+    expect(facade.errorMessage()).toBe("Solo el administrador puede gestionar permisos");
   });
 });

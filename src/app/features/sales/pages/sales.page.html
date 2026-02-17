@@ -25,7 +25,10 @@
 
     <footer class="sales-total">
         <div>Total</div>
-        <div class="amount">{{ facade.total() | currency:'MXN' }}</div>
+        <div class="amount">
+          {{ facade.total() | currency:'MXN' }}
+          <button mat-raised-button color="primary" type="button" (click)="onCheckoutRequest()">Cobrar</button>
+        </div>
     </footer>
 </section>
 

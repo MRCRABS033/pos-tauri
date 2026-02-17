@@ -1,20 +1,54 @@
-<section class="cash-layout">
-  <aside class="left-menu">
-    <mat-nav-list>
-      @for (link of fragments; track link.path) {
-        <a
-          mat-list-item
-          [routerLink]="['/corte', link.path]"
-          routerLinkActive="menu-link-active"
-          [routerLinkActiveOptions]="{ exact: true }"
-        >
-          {{ link.label }}
-        </a>
-      }
-    </mat-nav-list>
-  </aside>
+@if (loading()) {
+  <p>Cargando corte...</p>
+} @else if (hasOpenCashBox()) {
+  <section class="cash-layout">
+    <aside class="left-menu">
+      <mat-nav-list>
+        @for (link of fragments; track link.path) {
+          <a
+            mat-list-item
+            [routerLink]="['/corte', link.path]"
+            routerLinkActive="menu-link-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            {{ link.label }}
+          </a>
+        }
+      </mat-nav-list>
+    </aside>
 
-  <main class="right-view">
-    <router-outlet />
-  </main>
-</section>
+    <main class="right-view">
+      <router-outlet />
+    </main>
+  </section>
+}
+
+<app-ui-modal-shell
+  *ngIf="showOpenCashBoxModal()"
+  title="Abrir corte"
+  subtitle="No hay un corte abierto. Ingresa el fondo inicial para comenzar."
+  [showClose]="false"
+>
+  <form class="open-shift-form" (ngSubmit)="openCashBox()">
+    <mat-form-field appearance="outline" class="open-shift-field">
+      <mat-label>Monto inicial</mat-label>
+      <input
+        matInput
+        type="text"
+        inputmode="decimal"
+        pattern="\\d+(\\.\\d{1,2})?"
+        placeholder="0.00"
+        [value]="openingAmount()"
+        (input)="onOpeningAmountInput($event)"
+      />
+    </mat-form-field>
+    <p *ngIf="openingErrorMessage()" class="open-shift-error">
+      {{ openingErrorMessage() }}
+    </p>
+    <div modal-actions>
+      <button mat-raised-button color="primary" type="submit" [disabled]="openingSubmitting()">
+        Abrir corte
+      </button>
+    </div>
+  </form>
+</app-ui-modal-shell>

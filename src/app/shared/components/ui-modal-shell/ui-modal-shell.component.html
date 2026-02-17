@@ -1,0 +1,24 @@
+<div class="ui-modal-backdrop">
+  <section
+    class="ui-modal-shell"
+    role="dialog"
+    aria-modal="true"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+    tabindex="-1"
+  >
+    <header class="ui-modal-header">
+      <h2>{{ title }}</h2>
+      <p *ngIf="subtitle">{{ subtitle }}</p>
+    </header>
+
+    <div class="ui-modal-content">
+      <ng-content />
+    </div>
+
+    <footer class="ui-modal-actions">
+      <button *ngIf="showClose" mat-stroked-button type="button" (click)="onClose()">{{ closeLabel }}</button>
+      <ng-content select="[modal-actions]" />
+    </footer>
+  </section>
+</div>

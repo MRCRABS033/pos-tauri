@@ -1,3 +1,41 @@
+.resume-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.resume-header-text p {
+  margin: 0;
+}
+
+.resume-header-actions {
+  justify-self: end;
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+}
+
+.close-shift-btn {
+  height: 56px;
+  min-height: 56px;
+  white-space: nowrap;
+}
+
+.close-shift-error,
+.close-shift-success {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.close-shift-error {
+  color: #b91c1c;
+}
+
+.close-shift-success {
+  color: #166534;
+}
+
 .container {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8,5 +46,14 @@
 @media (max-width: 900px) {
   .container {
     grid-template-columns: 1fr;
+  }
+
+  .resume-header {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-header-actions {
+    justify-self: start;
+    justify-items: start;
   }
 }

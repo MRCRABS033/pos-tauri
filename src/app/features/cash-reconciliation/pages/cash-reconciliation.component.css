@@ -37,3 +37,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+.open-shift-form {
+  display: grid;
+  gap: 10px;
+}
+
+.open-shift-field {
+  width: 100%;
+}
+
+.open-shift-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}

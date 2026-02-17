@@ -1,10 +1,46 @@
-<div>
-  <p>Corte de {{ username() || "Usuario" }}</p>
-  <p>
-    De {{ cashBox()?.createdAt ? (cashBox()?.createdAt | date: 'hh:mm:ss a') : "-" }}
-    a las {{ cashBox()?.updatedAt ? (cashBox()?.updatedAt | date: 'hh:mm:ss a') : "-" }}
-  </p>
+<div class="resume-header">
+  <div class="resume-header-text">
+    <p>Corte de {{ username() || "Usuario" }}</p>
+    <p>
+      De {{ cashBox()?.createdAt ? (cashBox()?.createdAt | date: 'hh:mm a') : "-" }}
+        @if (cashBox()?.status ===  0){
+            turno abierto
+        } @else {
+            a las {{ cashBox()?.updatedAt ? (cashBox()?.updatedAt | date: 'hh:mm a') : "-" }}   
+        }
+    </p>
+  </div>
+  <div class="resume-header-actions">
+
+          <button
+                  mat-raised-button
+                  color="primary"
+                  type="button"
+                  class="close-shift-btn"
+                  (click)="requestCloseShiftAndSession()"
+                  [disabled]="closing() || !canCloseShift()"
+          >
+              📦 Cerrar turno
+          </button>
+    <p class="close-shift-error" *ngIf="closeErrorMessage()">{{ closeErrorMessage() }}</p>
+    <p class="close-shift-success" *ngIf="closeSuccessMessage()">{{ closeSuccessMessage() }}</p>
+  </div>
 </div>
+
+<app-ui-modal-shell
+  *ngIf="showCloseShiftConfirmModal()"
+  title="Confirmar cierre"
+  subtitle="¿Quieres cerrar el turno y la sesión? Esta acción te llevará al login."
+  closeLabel="No"
+  (close)="cancelCloseShiftAndSession()"
+>
+  <p>¿Seguro que deseas continuar?</p>
+  <div modal-actions>
+    <button mat-raised-button color="primary" type="button" [disabled]="closing()" (click)="confirmCloseShiftAndSession()">
+      Sí
+    </button>
+  </div>
+</app-ui-modal-shell>
 
 @if (loading()) {
   <p>Cargando resumen...</p>
@@ -21,7 +57,8 @@
         <p>Ventas tarjeta | {{ cashBox()?.cardTotal | currency: 'MXN' }}</p>
         <p>Entradas | {{ totalEntries() | currency: 'MXN' }}</p>
         <p>Salidas | {{ totalExits() | currency: 'MXN' }}</p>
-        <p><b>Total en caja | {{ totalInCashBox() | currency: 'MXN' }}</b></p>
+          <p><b>Total absoluto | {{totalInCashBox() | currency: 'MXN'}}</b></p>
+        <p><b>Total en efectivo | {{ totalInCashBox() - Number(cashBox()?.cardTotal) | currency: 'MXN' }}</b></p>
       </div>
 
       <div>
@@ -39,8 +76,12 @@
       <div>
         <h2>Ventas por Departamento</h2>
         @if (salesByDepartment().length > 0) {
-          @for (item of salesByDepartment(); track item.departmentId ?? item.departmentName) {
-            <p>{{ item.departmentName }} {{ item.totalSales | currency: 'MXN' }}</p>
+          @for (item of salesByDepartment(); track $index) {
+            <p>
+              {{ item.departmentName || "Sin categoría" }}
+              | {{ item.totalSales | currency: 'MXN' }}
+              ({{ item.itemsCount }} items)
+            </p>
           }
         } @else {
           <p>No hay ventas por departamento.</p>

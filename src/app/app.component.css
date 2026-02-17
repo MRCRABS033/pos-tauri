@@ -1,71 +1,91 @@
 .app-shell {
-  min-height: 100vh;
+  height: 100vh;
   display: grid;
   grid-template-rows: auto 1fr;
-  background: #f8f6f2;
-  color: #14110f;
+  background: var(--bg);
+  color: var(--text);
 }
 
 .app-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
-  border-bottom: 1px solid #e2ddd6;
-  background: #fff9f0;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .brand {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
 .nav {
   display: flex;
-  gap: 16px;
+  gap: 10px;
   align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-group {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+  margin-left: 8px;
 }
 
 .nav a {
-  color: #3b2f2f;
+  color: var(--text);
   text-decoration: none;
   font-weight: 600;
   display: inline-flex;
   gap: 8px;
   align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
 }
 
 .nav a.active {
-  border-bottom: 2px solid #c06a2b;
-  padding-bottom: 4px;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.nav-action {
+  color: var(--text);
+  font-weight: 600;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
 }
 
 .shortcut {
   display: inline-block;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #f4e6d7;
-  color: #8b4a1d;
+  background: var(--surface-muted);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .logout {
-  padding: 6px 12px;
-  border: 1px solid #c06a2b;
-  border-radius: 999px;
-  background: transparent;
-  color: #c06a2b;
-  font-weight: 600;
-  cursor: pointer;
+  border-radius: 10px;
 }
 
 .logout:hover {
-  background: #f4e6d7;
+  background: var(--accent-soft);
 }
 
 .app-main {
   padding: 24px;
+  min-height: 0;
+  overflow: hidden;
 }

@@ -1,25 +1,68 @@
 <div class="app-shell">
   <header class="app-header">
-    <div class="brand">POS</div>
+    <div class="brand">Mini Super El Tio</div>
     <nav class="nav">
       <a *ngIf="!isAuthenticated()" routerLink="/login" routerLinkActive="active"
         >Login</a
       >
       <a
-        *ngIf="isAuthenticated()"
+        *ngIf="canOperate() && canView('products.read')"
         routerLink="/ventas"
         routerLinkActive="active"
       >
         Ventas <span class="shortcut">F1</span>
       </a>
-      <a
-        *ngIf="isAuthenticated()"
-        routerLink="/inventario"
-        routerLinkActive="active"
+      <button
+        mat-button
+        type="button"
+        class="nav-action"
+        *ngIf="canOperate() && canView('cashflows.create')"
+        title="Salida de efectivo (F8)"
+        (click)="openCashOut()"
       >
-        Inventario <span class="shortcut">F3</span>
-      </a>
-      <button class="logout" *ngIf="isAuthenticated()" (click)="logout()">
+        Salida<span class="shortcut">F8</span>
+      </button>
+      <button
+        mat-button
+        type="button"
+        class="nav-action"
+        *ngIf="canOperate() && canView('cashflows.create')"
+        title="Entrada de efectivo (F7)"
+        (click)="openCashIn()"
+      >
+        Entrada <span class="shortcut">F7</span>
+      </button>
+        <a
+                *ngIf="canOperate() && canView('products.read')"
+                routerLink="/producto"
+                routerLinkActive="active"
+        >
+            Producto<span class="shortcut">F3</span>
+        </a>
+        <a
+                *ngIf="canOperate() && canView('products.read')"
+                routerLink="/inventario"
+                routerLinkActive="active"
+        >
+            Inventario <span class="shortcut">F4</span>
+        </a>
+        <a
+                *ngIf="isAuthenticated() && canView('cashbox.read')"
+                routerLink="/corte"
+                routerLinkActive="active"
+        >
+            Hacer Corte
+        </a>
+
+        <span *ngIf="isAuthenticated() && isAdmin()" class="nav-group">Administración</span>
+        <a
+                *ngIf="isAuthenticated() && isAdmin()"
+                routerLink="/admin"
+                routerLinkActive="active">
+            Admin Panel
+        </a>
+
+      <button mat-stroked-button color="primary" class="logout" *ngIf="isAuthenticated()" (click)="logout()">
         Salir
       </button>
     </nav>

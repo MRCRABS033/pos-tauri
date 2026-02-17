@@ -1,0 +1,26 @@
+<div class="search-bar">
+  <label class="search-label">{{ label }}</label>
+  <div class="search-field">
+    <mat-form-field appearance="outline" class="search-input">
+      <input
+        matInput
+        [value]="value"
+        (input)="onNativeInput($event)"
+        (keydown.enter)="onSearch($event)"
+        (blur)="onInputBlur()"
+        [attr.placeholder]="placeholder"
+        [attr.autofocus]="autofocus ? '' : null"
+        [disabled]="disabled"
+        [class.invalid]="isInvalid"
+        [class.shake]="shake"
+        (animationend)="onAnimationEnd()"
+      />
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="button" (click)="onSearch($event)" [disabled]="disabled">
+      {{ buttonText }}
+    </button>
+  </div>
+  <p class="field-error" *ngIf="errorMessage && (showError || isInvalid)">
+    {{ errorMessage }}
+  </p>
+</div>

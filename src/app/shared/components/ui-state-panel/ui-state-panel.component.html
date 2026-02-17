@@ -1,0 +1,11 @@
+<section class="state-panel" [class.error]="kind === 'error'">
+  <p>{{ message }}</p>
+  <button
+    *ngIf="kind === 'error' && actionLabel"
+    mat-stroked-button
+    type="button"
+    (click)="onAction()"
+  >
+    {{ actionLabel }}
+  </button>
+</section>

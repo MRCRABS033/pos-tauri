@@ -1,0 +1,38 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;600;700&display=swap");
+
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-alt: #f0f3f7;
+  --surface-muted: #e9edf3;
+  --border: #d3dbe6;
+  --border-subtle: #e1e6ee;
+  --text: #1f2937;
+  --muted: #5f6b7a;
+  --accent: #2f5b8f;
+  --accent-hover: #24456b;
+  --accent-soft: #e3ecf7;
+  --accent-contrast: #f8fafc;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --danger-soft-border: #f5c2c0;
+  --success: #1f6d3b;
+  --success-soft: #e7f4ec;
+  --success-soft-border: #c9e6d3;
+}
+
+html,
+body {
+  font-family: "Atkinson Hyperlegible", "Segoe UI", "Noto Sans", "Helvetica Neue",
+    Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: "Atkinson Hyperlegible", "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif; }

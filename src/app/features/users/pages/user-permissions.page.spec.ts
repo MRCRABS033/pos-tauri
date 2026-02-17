@@ -11,8 +11,8 @@ describe("UserPermissionsPageComponent", () => {
   let authStub: jasmine.SpyObj<AuthService>;
 
   beforeEach(async () => {
-    authStub = jasmine.createSpyObj<AuthService>("AuthService", ["isOwner"]);
-    authStub.isOwner.and.returnValue(false);
+    authStub = jasmine.createSpyObj<AuthService>("AuthService", ["isAdmin"]);
+    authStub.isAdmin.and.returnValue(false);
 
     const userStub = jasmine.createSpyObj<UserService>("UserService", ["GetPermissions", "UpdatePermissions"]);
     userStub.GetPermissions.and.returnValue(of({}));
@@ -31,12 +31,12 @@ describe("UserPermissionsPageComponent", () => {
     fixture.detectChanges();
   });
 
-  it("disables permissions management for non-owner", () => {
+  it("disables permissions management for non-admin", () => {
     expect(component.canManagePermissions).toBeFalse();
   });
 
-  it("enables permissions management for owner", () => {
-    authStub.isOwner.and.returnValue(true);
+  it("enables permissions management for admin", () => {
+    authStub.isAdmin.and.returnValue(true);
     expect(component.canManagePermissions).toBeTrue();
   });
 });

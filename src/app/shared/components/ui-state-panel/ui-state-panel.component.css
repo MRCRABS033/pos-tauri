@@ -1,0 +1,18 @@
+.state-panel {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.state-panel p {
+  margin: 0;
+}
+
+.state-panel.error {
+  border-color: var(--danger-soft-border);
+  color: var(--danger);
+  background: var(--danger-soft);
+}

@@ -1,9 +1,23 @@
 <div class="container">
   <section class="panel">
-    <h2>Entradas</h2>
+    <h2>Salida de efectivo</h2>
+    @if (cashExitsArray().length > 0) {
+      @for (item of cashExitsArray(); track item.id) {
+        <p>{{ item.motive }} - {{ item.amount | currency: 'MXN'}} - {{item.createdAt | date: 'hh:mm a'}}</p>
+      }
+    } @else {
+      <p>Sin salidas.</p>
+    }
   </section>
 
   <section class="panel">
-    <h2>Salidas</h2>
-  </section>
+    <h2>Entrada de efectivo</h2>
+    @if (cashEntriesArray().length > 0) {
+      @for (item of cashEntriesArray(); track item.id) {
+        <p>{{ item.motive }} - {{ item.amount | currency: 'MXN' }} - {{item.createdAt | date: 'hh:mm a'}}</p>
+      }
+    } @else {
+      <p>Sin entradas.</p>
+    }
+ </section>
 </div>

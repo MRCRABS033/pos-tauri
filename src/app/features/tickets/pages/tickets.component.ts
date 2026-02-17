@@ -7,6 +7,7 @@ import { MatInputModule } from "@angular/material/input";
 import { MatButtonModule } from "@angular/material/button";
 import { SaleService } from "../../../core/services/sale.service";
 import { CashBoxService } from "../../../core/services/cash-box.service";
+import { CashBoxSessionService } from "../../../core/services/cash-box-session.service";
 import { AuthService } from "../../../core/services/auth.service";
 import { SaleResponseDto } from "../../sales/dtos/sale-response.schema";
 import { TicketListComponent } from "../components/ticket-list/ticket-list.component";
@@ -54,6 +55,7 @@ export class TicketsComponent implements OnDestroy {
   constructor(
     private saleService: SaleService,
     private cashBoxService: CashBoxService,
+    private cashBoxSession: CashBoxSessionService,
     private auth: AuthService,
     private users: UserService,
     private returns: ReturnService,
@@ -243,7 +245,7 @@ export class TicketsComponent implements OnDestroy {
   }
 
   isCashBoxOpen(box: CashBoxDto): boolean {
-    return box.status === "Open" || box.status === 0;
+    return this.cashBoxSession.isOpenStatus(box.status);
   }
 
   private loadCashBoxesByDate(date: string): void {

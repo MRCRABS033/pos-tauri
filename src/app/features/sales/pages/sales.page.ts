@@ -124,6 +124,13 @@ export class SalesPageComponent implements OnDestroy {
     }
   }
 
+  onCheckoutRequest(): void {
+    if (this.facade.productList().length === 0) {
+      return;
+    }
+    this.openCheckout();
+  }
+
   private handleKeydown(event: KeyboardEvent): boolean {
     if (this.showCashOut() || this.showCashIn() || this.showProductSearch()) {
       if (event.key === "Escape") {
@@ -137,13 +144,35 @@ export class SalesPageComponent implements OnDestroy {
       return false;
     }
 
-      if (event.key === "F12" || event.code === "F12") {
+    if (this.showCheckout()) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        this.showCheckout.set(false);
+        this.restoreModalFocus();
+        return true;
+      }
+
+      if (event.key === "F2" || event.code === "F2" || event.key === "Enter") {
+        event.preventDefault();
+        event.stopPropagation();
+        this.onConfirmCheckout();
+        return true;
+      }
+
+      if (event.key === "F1" || event.code === "F1") {
+        // Mientras el modal de cobro está abierto, F1 no debe navegar.
+        event.preventDefault();
+        event.stopPropagation();
+        return true;
+      }
+      return false;
+    }
+
+    if (event.key === "F12" || event.code === "F12") {
       event.preventDefault();
       event.stopPropagation();
-      if (this.facade.productList().length === 0) {
-        return false;
-      }
-      this.openCheckout();
+      this.onCheckoutRequest();
       return true;
     }
 
@@ -168,22 +197,6 @@ export class SalesPageComponent implements OnDestroy {
       return true;
     }
 
-    if (this.showCheckout()) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        this.showCheckout.set(false);
-        this.restoreModalFocus();
-        return true;
-      }
-
-      if (event.key === "Enter") {
-        event.preventDefault();
-        event.stopPropagation();
-        this.onConfirmCheckout();
-        return true;
-      }
-    }
     return false;
   }
 

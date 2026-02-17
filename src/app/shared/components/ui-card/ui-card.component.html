@@ -1,0 +1,7 @@
+<section class="ui-card">
+  <header *ngIf="title || subtitle" class="ui-card-header">
+    <h2 *ngIf="title">{{ title }}</h2>
+    <p *ngIf="subtitle">{{ subtitle }}</p>
+  </header>
+  <ng-content />
+</section>

@@ -1,0 +1,2 @@
+WRN 2026-02-15T20:13:53.595 ?.53074    server_start:199: Failed to start server: operation not permitted: /var/folders/s2/f_5_yprx3w5gp58_z4rmc2_40000gn/T/nvim.miguelramos/tEwhCc/nvim.53074.0
+WRN 2026-02-15T20:16:26.292 ?.55143    server_start:199: Failed to start server: operation not permitted: /var/folders/s2/f_5_yprx3w5gp58_z4rmc2_40000gn/T/nvim.miguelramos/D73fLQ/nvim.55143.0

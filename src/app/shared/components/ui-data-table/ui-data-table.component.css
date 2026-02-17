@@ -1,0 +1,6 @@
+.ui-data-table {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: auto;
+  background: var(--surface);
+}

@@ -1,0 +1,23 @@
+.ui-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.ui-card-header {
+  display: grid;
+  gap: 4px;
+}
+
+.ui-card-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.ui-card-header p {
+  margin: 0;
+  color: var(--muted);
+}

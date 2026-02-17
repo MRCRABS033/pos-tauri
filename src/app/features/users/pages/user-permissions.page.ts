@@ -4,6 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
+import { MatListItem, MatNavList } from "@angular/material/list";
 
 import { UserPermissionsFacade } from "../state/user-permissions.facade";
 import { UiCardComponent } from "../../../shared/components/ui-card/ui-card.component";
@@ -18,6 +19,8 @@ import { UiStatePanelComponent } from "../../../shared/components/ui-state-panel
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
+    MatNavList,
+    MatListItem,
     UiCardComponent,
     UiStatePanelComponent,
   ],
@@ -26,11 +29,21 @@ import { UiStatePanelComponent } from "../../../shared/components/ui-state-panel
   styleUrl: "./user-permissions.page.css",
 })
 export class UserPermissionsPageComponent {
+  readonly sections: Array<{ id: "users" | "permissions"; label: string }> = [
+    { id: "users", label: "Usuarios" },
+    { id: "permissions", label: "Permisos" },
+  ];
+  activeSection: "users" | "permissions" = "users";
+
   constructor(public facade: UserPermissionsFacade) {
     this.facade.initialize();
   }
 
   get canManagePermissions(): boolean {
     return this.facade.canManagePermissions;
+  }
+
+  setSection(section: "users" | "permissions"): void {
+    this.activeSection = section;
   }
 }
